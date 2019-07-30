@@ -40,7 +40,7 @@
         ],
         "outData": [
                    {"index": 0,
-		    "dataHash": "mhash555",
+		    "dataHash": "aabbccdd",
 		    "data": "",
                     "encryptedDataEncryptionKey": "",
                     "iv": ""
