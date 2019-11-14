@@ -29,7 +29,12 @@ endif()
 
 SET(SGX_SDK "$ENV{SGX_SDK}")
 if("${SGX_SDK} " STREQUAL " ")
-    message(FATAL_ERROR "SGX_SDK environment variable not defined!")
+    SET(SGX_SDK "/opt/intel/sgxsdk")
+endif()
+
+SET(SGX_SSL "$ENV{SGX_SSL}")
+if("${SGX_SSL} " STREQUAL " ")
+    SET(SGX_SSL "/opt/intel/sgxssl")
 endif()
 
 SET(GENERIC_PUBLIC_INCLUDE_DIRS "${SGX_SDK}/include")
