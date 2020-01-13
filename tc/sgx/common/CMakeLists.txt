@@ -23,22 +23,11 @@ INCLUDE(CMakeVariables.txt)
 # Common components for both trusted and untrusted common libraries
 ################################################################################
 
-FILE(GLOB PROJECT_HEADERS *.h crypto/*.h verify_ias_report/*.h)
-FILE(GLOB PROJECT_SOURCES *.cpp crypto/*.cpp verify_ias_report/*.cpp)
+FILE(GLOB PROJECT_HEADERS *.h)
+FILE(GLOB PROJECT_SOURCES *.cpp)
 
-SET(COMMON_PRIVATE_INCLUDE_DIRS "." "tests" "crypto" "verify_ias_report" "packages/base64" "packages/parson" "state")
+SET(COMMON_PRIVATE_INCLUDE_DIRS "." "tests" "crypto" "packages/base64" "packages/parson")
 SET(COMMON_CXX_FLAGS ${DEBUG_FLAGS} "-m64" "-fvisibility=hidden" "-fpie" "-fPIC" "-fstack-protector" "-std=c++11" "-Wall")
-
-################################################################################
-# Generated source
-################################################################################
-
-SET(PROJECT_GENERATED_IAS_SOURCES ${CMAKE_CURRENT_BINARY_DIR}/../verify_ias_report/ias-certificates.cpp)
-add_custom_command(OUTPUT  ${PROJECT_GENERATED_IAS_SOURCES}
-                     COMMAND ./build_ias_certificates_cpp.sh
-                     DEPENDS verify_ias_report/ias-certificates.template verify_ias_report/build_ias_certificates_cpp.sh
-                     WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/../verify_ias_report
-)
 
 ################################################################################
 # Untrusted Common Library
@@ -49,7 +38,7 @@ PROJECT(${UNTRUSTED_LIB_NAME} CXX)
 
 pkg_check_modules (OPENSSL REQUIRED openssl>=1.1.1d)
 
-ADD_LIBRARY(${UNTRUSTED_LIB_NAME} STATIC ${PROJECT_HEADERS} ${PROJECT_GENERATED_IAS_SOURCES} ${PROJECT_SOURCES})
+ADD_LIBRARY(${UNTRUSTED_LIB_NAME} STATIC ${PROJECT_HEADERS} ${PROJECT_SOURCES})
 
 TARGET_INCLUDE_DIRECTORIES(${UNTRUSTED_LIB_NAME} PRIVATE ${COMMON_PRIVATE_INCLUDE_DIRS})
 TARGET_INCLUDE_DIRECTORIES(${UNTRUSTED_LIB_NAME} PUBLIC ${SGX_SDK}/include)
@@ -57,8 +46,6 @@ TARGET_INCLUDE_DIRECTORIES(${UNTRUSTED_LIB_NAME} PUBLIC ${SGX_SDK}/include)
 TARGET_COMPILE_OPTIONS(${UNTRUSTED_LIB_NAME} PRIVATE ${COMMON_CXX_FLAGS} ${OPENSSL_CFLAGS})
 
 TARGET_COMPILE_DEFINITIONS(${UNTRUSTED_LIB_NAME} PRIVATE "-D_UNTRUSTED_=1")
-
-# DEBUG:
 
 ################################################################################
 # Trusted Common Library
@@ -68,7 +55,7 @@ if(NOT UNTRUSTED_ONLY)
 	SET(TRUSTED_LIB_NAME tavalon-common)
 	PROJECT(${TRUSTED_LIB_NAME} CXX)
 
-	ADD_LIBRARY(${TRUSTED_LIB_NAME} STATIC ${PROJECT_HEADERS} ${PROJECT_GENERATED_IAS_SOURCES} ${PROJECT_SOURCES})
+	ADD_LIBRARY(${TRUSTED_LIB_NAME} STATIC ${PROJECT_HEADERS} ${PROJECT_SOURCES})
 
 	TARGET_INCLUDE_DIRECTORIES(${TRUSTED_LIB_NAME} PRIVATE ${COMMON_PRIVATE_INCLUDE_DIRS})
 	TARGET_INCLUDE_DIRECTORIES(${TRUSTED_LIB_NAME} PUBLIC ${SGX_SDK}/include)
@@ -94,4 +81,5 @@ link_directories(${CMAKE_BINARY_DIR})
 
 ADD_SUBDIRECTORY(packages/base64)
 ADD_SUBDIRECTORY(packages/parson)
-
+ADD_SUBDIRECTORY(crypto)
+ADD_SUBDIRECTORY(verify_ias_report)
