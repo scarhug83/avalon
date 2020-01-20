@@ -14,7 +14,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-listener="${TCF_HOME}/examples/common/python/connectors/direct/tcs_listener/tcs_listener.py"
+listener="${TCF_HOME}/common/python/connectors/direct/tcs_listener/tcs_listener.py"
 # Read Listener port from config file
 listener_port=`grep listener_port ${TCF_HOME}/config/tcs_config.toml | awk {'print $3'}`
 
