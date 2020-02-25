@@ -93,7 +93,7 @@ services:
     image: avalon-blockchain-connector-dev
     build:
       context: .
-      dockerfile: ./blockchain_connector/Dockerfile-fabric
+      dockerfile: ./blockchain_connector/Dockerfile
       args:
         - http_proxy
         - https_proxy
