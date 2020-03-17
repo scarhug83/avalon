@@ -15,7 +15,7 @@
 version: '3.5'
 
 services:
-    truffle-envt-setup:
+    truffle-envt-besu:
       image: truffle-envt:latest
       build:
         context: ./
@@ -24,7 +24,7 @@ services:
         - ./my_project:/my_project
         - $TCF_HOME/sdk/avalon_sdk/ethereum/contracts/proxy-model:/contracts
         - $TCF_HOME/sdk/avalon_sdk/ethereum/truffle_artifacts:/truffle_artifacts
-      container_name: truffle-envt-setup
+      container_name: truffle-envt-besu-setup
       command: "bash -c \"\
           cd my_project && \
           truffle init && \
