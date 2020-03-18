@@ -6,7 +6,7 @@
 
 2. Start the Hyperledger Besu based Ethereum network and deploy contracts. To do so, you need to run the following
     ```
-    cd $TCF_HOME/docs/dev-environments/besu
+    cd $TCF_HOME/docs/dev-environments/ethereum/besu
     ./startup.sh
     ```
     This will start the Ethereum network locally and deploy the required contracts over it.
@@ -29,6 +29,7 @@
 	> ...
 	```
    Only partial output is seen here. The actual output has more data.
+   
 4. Update configuration fields in ``$TCF_HOME/sdk/avalon_sdk/tcf_connector.toml ``
 	- **proxy_worker_registry_contract_address** - Read the field ``contract address`` from Step 3 under ``Deploying 'WorkerRegistry'``
 	- **work_order_contract_address** - Read the field ``contract address`` from Step 3 under ``Deploying 'WorkerOrderRegistry'``
@@ -50,6 +51,6 @@
 One thing to note with the default Besu setup being used is that it retains the on-chain data across docker restarts. To clean this up,
 use these steps 
 ```
-cd $TCF_HOME/docs/dev-environments/besu
+cd $TCF_HOME/docs/dev-environments/ethereum/besu
 ./cleanup.sh
 ```
