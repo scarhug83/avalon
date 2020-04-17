@@ -95,7 +95,6 @@ static size_t CalculatePublicEnclaveDataSize(void) {
 
 // XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 tcf_err_t tcf::enclave_api::enclave_data::CreateEnclaveData(
-    const std::string& inOriginatorPublicKeyHash,
     StringArray& outPublicEnclaveData,
     Base64EncodedString& outSealedEnclaveData,
     Base64EncodedString& outEnclaveQuote) {
@@ -124,7 +123,8 @@ tcf_err_t tcf::enclave_api::enclave_data::CreateEnclaveData(
                     &computed_sealed_enclave_data_size);
                 return tcf::error::ConvertErrorStatus(ret, presult);
             });
-        tcf::error::ThrowSgxError(sresult, "SGX enclave call failed (ecall_CreateEnclaveData), failed to create signup data");
+        tcf::error::ThrowSgxError(sresult,
+            "SGX enclave call failed (ecall_CreateEnclaveData), failed to create signup data");
         g_Enclave[0].ThrowTCFError(presult);
 
         outPublicEnclaveData.resize(computed_public_enclave_data_size);
@@ -151,7 +151,6 @@ tcf_err_t tcf::enclave_api::enclave_data::CreateEnclaveData(
             [enclaveid,
              &presult,
              target_info,
-             inOriginatorPublicKeyHash,
              &outPublicEnclaveData,
              &sealed_enclave_data_buffer,
              &enclave_report ] () {
@@ -159,7 +158,6 @@ tcf_err_t tcf::enclave_api::enclave_data::CreateEnclaveData(
                     enclaveid,
                     &presult,
                     &target_info,
-                    inOriginatorPublicKeyHash.c_str(),
                     outPublicEnclaveData.data(),
                     outPublicEnclaveData.size(),
                     sealed_enclave_data_buffer.data(),
@@ -192,7 +190,7 @@ tcf_err_t tcf::enclave_api::enclave_data::CreateEnclaveData(
     }
 
     return result;
-}  // tcf::enclave_api::base::CreateSignupData
+}  // tcf::enclave_api::base::CreateEnclaveData
 
 // XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 tcf_err_t tcf::enclave_api::enclave_data::UnsealEnclaveData(
@@ -240,26 +238,24 @@ tcf_err_t tcf::enclave_api::enclave_data::UnsealEnclaveData(
 // XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 tcf_err_t tcf::enclave_api::enclave_data::VerifyEnclaveInfo(
     const std::string& enclaveInfo,
-    const std::string& mr_enclave,
-    const std::string& originator_public_key_hash) {
+    const std::string& mr_enclave) {
     tcf_err_t result = TCF_SUCCESS;
     try {
         // xxxxx call the enclave
         sgx_enclave_id_t enclaveid = g_Enclave[0].GetEnclaveId();
         tcf_err_t presult = TCF_SUCCESS;
+
         sgx_status_t sresult = g_Enclave[0].CallSgx(
             [ enclaveid,
               &presult,
               enclaveInfo,
-              mr_enclave,
-              originator_public_key_hash ] () {
+              mr_enclave ] () {
               sgx_status_t sresult =
               ecall_VerifyEnclaveInfo(
                              enclaveid,
                              &presult,
                              enclaveInfo.c_str(),
-                             mr_enclave.c_str(),
-                             originator_public_key_hash.c_str());
+                             mr_enclave.c_str());
 	      return tcf::error::ConvertErrorStatus(sresult, presult);
 	});
 

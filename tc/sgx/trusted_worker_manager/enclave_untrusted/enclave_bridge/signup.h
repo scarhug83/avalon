@@ -24,19 +24,17 @@ namespace tcf {
         namespace enclave_data {
             // XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
             tcf_err_t CreateEnclaveData(
-                const std::string& inOriginatorPublicKeyHash,
                 StringArray& outPublicEnclaveData,
                 Base64EncodedString& outSealedEnclaveData,
                 Base64EncodedString& outEnclaveQuote);
 
-            // XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-            tcf_err_t UnsealEnclaveData(
-                StringArray& outPublicEnclaveData);
+            tcf_err_t UnsealEnclaveData(StringArray& outPublicEnclaveData);
 
-            tcf_err_t VerifyEnclaveInfo(const std::string& enclaveInfo,
-                const std::string& mr_enclave,
-                const std::string& originator_public_key_hash);
-        }  /* namespace signup */
+            tcf_err_t VerifyEnclaveInfo(
+                const std::string& enclaveInfo,
+                const std::string& mr_enclave);
+            // XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+        }  /* namespace enclave_data */
 
     }  /* namespace enclave_api */
 
