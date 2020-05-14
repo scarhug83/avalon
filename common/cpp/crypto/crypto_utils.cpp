@@ -29,6 +29,10 @@
 #include "error.h"
 #include "tcf_error.h"
 
+#ifndef CRYPTOLIB_OPENSSL
+#error "CRYPTOLIB_OPENSSL must be defined to compile source with OpenSSL."
+#endif
+
 namespace pcrypto = tcf::crypto;
 namespace constants = tcf::crypto::constants;
 
@@ -78,6 +82,7 @@ ByteArray pcrypto::RandomBitString(size_t length) {
  */
 ByteArray pcrypto::ComputeMessageHash(const ByteArray& message) {
     ByteArray hash(constants::DIGEST_LENGTH);
+
     SHA256((const unsigned char*)message.data(), message.size(), hash.data());
     return hash;
 }  // pcrypto::ComputeMessageHash
