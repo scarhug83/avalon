@@ -33,6 +33,8 @@ ByteArray last_serialized_response;
 // XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 tcf_err_t ecall_HandleWorkOrderRequest(const uint8_t* inSerializedRequest,
     size_t inSerializedRequestSize,
+    const uint8_t* inWorkOrderExtData,
+    size_t inWorkOrderExtDataSize,
     size_t* outSerializedResponseSize) {
     tcf_err_t result = TCF_SUCCESS;
 
@@ -41,6 +43,11 @@ tcf_err_t ecall_HandleWorkOrderRequest(const uint8_t* inSerializedRequest,
             "Serialized request pointer is NULL");
         tcf::error::ThrowIfNull(outSerializedResponseSize,
             "Response size pointer is NULL");
+        tcf::error::ThrowIf<tcf::error::ValueError>(
+            inWorkOrderExtData != nullptr,
+            "Work order extended data should be NULL for singleton worker");
+        tcf::error::ThrowIf<tcf::error::ValueError>(inWorkOrderExtDataSize != 0,
+            "Work order extended data size should be 0 for singleton worker");
 
         // Unseal the enclave persistent data
         EnclaveData* enclaveData = EnclaveData::getInstance(); 
@@ -49,6 +56,11 @@ tcf_err_t ecall_HandleWorkOrderRequest(const uint8_t* inSerializedRequest,
             inSerializedRequest + inSerializedRequestSize);
 
         tcf::WorkOrderProcessor wo_processor;
+
+        // work order extended data will not be used in singleton worker,
+        // hence store empty value
+        wo_processor.ext_work_order_data = "";
+
         std::string wo_string(request.begin(), request.end());
         last_serialized_response = wo_processor.Process(enclaveData, wo_string);
 

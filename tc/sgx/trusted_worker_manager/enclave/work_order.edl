@@ -22,6 +22,8 @@ enclave {
         public tcf_err_t ecall_HandleWorkOrderRequest(
             [in, size=inSerializedRequestSize] const uint8_t* inSerializedRequest,
             size_t inSerializedRequestSize,
+            [in, size=inWorkOrderExtDataSize] const uint8_t* inWorkOrderExtData,
+            size_t inWorkOrderExtDataSize,
             [out] size_t* outSerializedResponseSize
             );
 
