@@ -53,6 +53,7 @@ services:
         - http_proxy
         - https_proxy
         - no_proxy
+        - ENCLAVE_TYPE=singleton
     environment:
       - http_proxy
       - https_proxy
