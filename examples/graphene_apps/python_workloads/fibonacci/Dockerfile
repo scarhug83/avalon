@@ -12,7 +12,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-FROM avalon-python-worker-dev
+ARG BASE_IMAGE
+
+FROM $BASE_IMAGE
 
 COPY . /home/python_workloads/fibonacci
 
